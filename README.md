@@ -1,12 +1,12 @@
-# Matru-Sneh Health · ಮಾತೃ-ಸ್ನೇಹ ಆರೋಗ್ಯ
+# Matru-Sneh Health — ಮಾತೃ-ಸ್ನೇಹ ಆರೋಗ್ಯ
 
-> A rural-first, offline-capable maternal healthcare assistant designed for pregnant women with limited digital literacy and intermittent internet access.
+A rural-first, offline-capable maternal healthcare assistant designed for pregnant women with limited digital literacy and intermittent internet access.
 
-Built with **Kotlin + Jetpack Compose** and tested on a **Google Pixel 7 (API 36.1 — Android 16)**.
+Built with **Kotlin and Jetpack Compose**. Tested and verified on a **Google Pixel 7 running API 36.1 (Android 16)**.
 
 ---
 
-## 📋 Table of Contents
+## Table of Contents
 
 1. [About the Project](#about-the-project)
 2. [Screenshots](#screenshots)
@@ -14,37 +14,35 @@ Built with **Kotlin + Jetpack Compose** and tested on a **Google Pixel 7 (API 36
 4. [Tech Stack](#tech-stack)
 5. [Architecture](#architecture)
 6. [Project Structure](#project-structure)
-7. [Setup & Running](#setup--running)
+7. [Setup and Running](#setup-and-running)
 8. [Design Philosophy](#design-philosophy)
 
 ---
 
 ## About the Project
 
-**Matru-Sneh Health** (ಮಾತೃ-ಸ್ನೇಹ) — meaning *"Mother's Affection"* — is an Android application built specifically for rural pregnant women in Karnataka. It solves three core problems faced in underserved areas:
+**Matru-Sneh Health** (ಮಾತೃ-ಸ್ನೇಹ), meaning *"Mother's Affection"*, is an Android application built for rural pregnant women in Karnataka. It addresses three core challenges faced in underserved communities:
 
-- **No reliable internet** → Fully offline using Room database; zero network calls.
-- **Low digital literacy** → Every label is bilingual (English + ಕನ್ನಡ) with large touch targets.
-- **No doctor nearby** → Built-in danger sign detection, ASHA worker contact, and WorkManager-powered reminders that fire even after reboot.
+- **Unreliable internet connectivity** — The app is fully offline, powered by a local Room (SQLite) database with no network calls of any kind.
+- **Low digital literacy** — Every label, button, and screen title is presented bilingually in English and Kannada, with large, accessible touch targets.
+- **Limited access to medical professionals** — The app includes built-in danger sign detection, a saved emergency contact (ASHA/doctor), and WorkManager-powered reminders that persist across device reboots.
 
-The app walks a mother through her entire pregnancy journey: from creating a simple PIN-secured account → setting up her health profile → tracking baby kicks, nutrition, growth milestones, check-up schedules, and emergency danger signs — all stored locally on-device.
+The application guides a mother through her complete pregnancy journey: from PIN-secured account creation and health profile setup, through daily tracking of baby kicks, nutrition, baby growth milestones, and check-up schedules, to an emergency danger signs alert system — all stored locally on the device.
 
 ---
 
 ## Screenshots
 
-> All screenshots captured on a **Google Pixel 7 · API 36.1 (Android 16)**
-
-### User Flow
+All screenshots were captured on a **Google Pixel 7 — API 36.1 (Android 16)**.
 
 | Step | Screen | Description |
 |------|--------|-------------|
 | 1 | Register | PIN-secured account creation with Kannada labels |
-| 2 | Edit Profile | Health profile with LMP date, ASHA contact |
-| 3 | Home | Dashboard with pregnancy week, hydration, and all service tiles |
-| 4 | Baby Growth | Week-by-week visual size comparison with care tips |
-| 5 | Kick Counter | Large single-tap button with debounce protection |
-| 6 | Daily Nutrition | Local superfood checklist (Ragi, Greens, Pulses, etc.) |
+| 2 | Edit Profile | Health profile setup including LMP date and ASHA contact |
+| 3 | Home Dashboard | Pregnancy week, hydration tracker, and all service navigation tiles |
+| 4 | Baby Growth | Week-by-week size comparison with bilingual care tips |
+| 5 | Kick Counter | Large single-tap button with built-in debounce protection |
+| 6 | Daily Nutrition | Local superfood checklist with nutritional context |
 | 7 | Danger Signs | Emergency symptom checker with immediate call-to-action |
 
 <br>
@@ -60,7 +58,7 @@ The app walks a mother through her entire pregnancy journey: from creating a sim
 </p>
 
 <p align="center">
-  <em>Create Account &nbsp;·&nbsp; Edit Profile &nbsp;·&nbsp; Home Dashboard &nbsp;·&nbsp; Baby Growth</em>
+  <em>Create Account &nbsp;&nbsp;|&nbsp;&nbsp; Edit Profile &nbsp;&nbsp;|&nbsp;&nbsp; Home Dashboard &nbsp;&nbsp;|&nbsp;&nbsp; Baby Growth</em>
 </p>
 
 <br>
@@ -74,48 +72,56 @@ The app walks a mother through her entire pregnancy journey: from creating a sim
 </p>
 
 <p align="center">
-  <em>Kick Counter &nbsp;·&nbsp; Daily Nutrition &nbsp;·&nbsp; Danger Signs / Emergency</em>
+  <em>Kick Counter &nbsp;&nbsp;|&nbsp;&nbsp; Daily Nutrition &nbsp;&nbsp;|&nbsp;&nbsp; Danger Signs</em>
 </p>
 
 ---
 
 ## Features
 
-### 🔐 Auth & Profile
-- **PIN-secured accounts** — Simple 4-digit PIN with a username; no email or phone number required.
-- **Bilingual profile setup** — Fields for name, age, weight, height, ASHA/Doctor phone number, and Last Menstrual Period (LMP) date.
-- LMP date is used to auto-calculate the current **pregnancy week** displayed on the home screen.
+### Authentication and Profile
 
-### 🏠 Home Dashboard
-- Displays current **pregnancy week** (calculated from LMP) and upcoming check-up status.
-- **Hydration Tracker** — Tracks glasses of water per day (target: 8 glasses) with a quick `+` button.
-- Six service tiles with icons and Kannada translations for easy navigation.
+- Simple PIN-secured accounts requiring only a username and a 4-digit PIN — no email address or phone number.
+- Bilingual profile setup covering name, age, weight, height, ASHA/Doctor phone number, and Last Menstrual Period (LMP) date.
+- The LMP date is used to auto-calculate and display the current pregnancy week on the home screen.
 
-### 👶 Baby Growth Tracker
-- Week-by-week comparison using relatable size references (e.g., *"Your baby is the size of a Blueberry"*).
-- Includes **Mother Care Tips** per week with both English and Kannada guidance.
+### Home Dashboard
 
-### 🖐️ Kick Counter
-- Large, single-tap button — designed for ease of use with one hand.
-- Built-in **2-second debounce** to prevent accidental double-taps.
-- Saves today's kick count to Room; resets on "New Day" action.
+- Displays the current pregnancy week derived from the saved LMP date, alongside upcoming check-up status.
+- Hydration Tracker for logging daily water intake against an 8-glass daily target.
+- Six service navigation tiles, each labelled in both English and Kannada.
 
-### 🥗 Daily Nutrition Checklist
-- Tracks 6 local superfoods daily: **Ragi (ರಾಗಿ)**, **Greens (ಸೊಪ್ಪು)**, **Pulses (ಕಾಳುಗಳು)**, **Milk (ಹಾಲು)**, **Fruits (ಹಣ್ಣುಗಳು)**, **Eggs (ಮೊಟ್ಟೆ)**.
-- Each item shows its nutritional benefit (Iron, Vitamins, Protein, Calcium, Energy).
-- Progress is persisted locally via a `NutritionLog` entity in Room.
+### Baby Growth Tracker
 
-### 🗓️ Check-ups & Vaccinations
-- Schedule upcoming check-up appointments.
-- **WorkManager** schedules local notification reminders that survive app closure and device reboot.
+- Week-by-week comparisons using relatable size references (for example, *"Your baby is the size of a Blueberry"*).
+- Bilingual Mother Care Tips for each pregnancy week.
 
-### ⚠️ Danger Signs Alert
-- Checklist of 5 critical emergency symptoms (high swelling, heavy bleeding, severe headache, fever, reduced baby movement) — each with a Kannada translation.
-- If any symptom is selected, a high-contrast **red EMERGENCY banner** appears immediately.
-- One-tap **"Call Emergency Contact"** button dials the ASHA/Doctor number saved in the profile.
+### Kick Counter
 
-### 📊 Reports
-- Overview of today's kick count and scheduled check-up events.
+- Large, single-tap circular button designed for single-handed use.
+- Built-in 2-second debounce to prevent accidental double-tap registrations.
+- Daily kick counts are persisted to Room and can be reset for a new day.
+
+### Daily Nutrition Checklist
+
+- Tracks six locally relevant superfoods each day: Ragi (ರಾಗಿ), Greens (ಸೊಪ್ಪು), Pulses (ಕಾಳುಗಳು), Milk (ಹಾಲು), Fruits (ಹಣ್ಣುಗಳು), and Eggs (ಮೊಟ್ಟೆ).
+- Each item is annotated with its primary nutritional benefit (Iron, Vitamins, Protein, Calcium, Energy).
+- Daily progress is persisted via a `NutritionLog` entity in the Room database.
+
+### Check-ups and Vaccinations
+
+- Allows the user to schedule upcoming antenatal check-up appointments.
+- WorkManager schedules local notification reminders that survive app closure and device reboot.
+
+### Danger Signs Alert
+
+- Checklist of five critical emergency symptoms — high swelling, heavy bleeding, severe headache, fever, and reduced baby movement — each translated into Kannada.
+- Selecting any symptom immediately triggers a high-contrast red emergency banner.
+- A one-tap Call Emergency Contact button dials the ASHA/Doctor number saved in the user profile.
+
+### Reports
+
+- Provides an overview of the day's recorded kick count and any scheduled check-up events.
 
 ---
 
@@ -125,46 +131,46 @@ The app walks a mother through her entire pregnancy journey: from creating a sim
 |---|---|---|
 | Language | Kotlin | 1.9.x |
 | UI Framework | Jetpack Compose (Material 3) | BOM 2023.10.01 |
-| Architecture | MVVM | — |
+| Architecture Pattern | MVVM | — |
 | Local Database | Room | 2.6.1 |
 | Background Work | WorkManager | 2.9.0 |
 | Navigation | Navigation Compose | 2.7.6 |
-| DI (manual) | Custom `Application` + `ViewModelFactory` | — |
-| Build | Gradle KTS + KSP | compileSdk 34 |
-| Min SDK | Android 7.0 (API 24) | — |
+| Dependency Injection | Manual (Application class + ViewModelFactory) | — |
+| Build System | Gradle KTS with KSP | compileSdk 34 |
+| Minimum SDK | Android 7.0 (API 24) | — |
 | Target SDK | Android 14 (API 34) | — |
-| Tested On | **Google Pixel 7 · API 36.1 (Android 16)** | — |
+| Tested On | Google Pixel 7 — API 36.1 (Android 16) | — |
 
 ---
 
 ## Architecture
 
-The app follows **MVVM (Model–View–ViewModel)** with a single-activity, multi-screen Compose Navigation setup.
+The application follows the **MVVM (Model–View–ViewModel)** pattern with a single-activity setup and multi-screen Compose Navigation.
 
 ```
 UI Layer (Compose Screens)
-        │  observes StateFlow
-        ▼
+        |  observes StateFlow
+        v
 ViewModel Layer (HealthViewModel)
-        │  calls suspend functions
-        ▼
+        |  calls suspend functions
+        v
 Repository Layer (HealthRepository)
-        │  queries / inserts
-        ▼
-Data Layer (Room DAOs + Entities)
-        │
-        ▼
-SQLite (on-device, offline)
+        |  queries and inserts
+        v
+Data Layer (Room DAOs and Entities)
+        |
+        v
+SQLite — on-device, fully offline
 ```
 
 ### Data Flow
 
-1. **User action** (e.g., tap "Baby Kicked!") → triggers `ViewModel.addKick()`
-2. **ViewModel** launches a coroutine on `viewModelScope`, calls `repository.insertKick()`
-3. **Repository** delegates to the appropriate **DAO**
-4. **Room** writes to the local SQLite database
-5. **StateFlow** in the ViewModel emits the updated state
-6. **Compose** recomposes the affected UI automatically
+1. A user action (for example, tapping "Baby Kicked!") triggers `ViewModel.addKick()`.
+2. The ViewModel launches a coroutine on `viewModelScope` and calls `repository.insertKick()`.
+3. The repository delegates the operation to the appropriate DAO.
+4. Room writes the record to the local SQLite database.
+5. The StateFlow in the ViewModel emits the updated state.
+6. Compose recomposes only the affected UI components automatically.
 
 ---
 
@@ -175,30 +181,30 @@ MatruSnehHealth_code/
 ├── app/
 │   └── src/main/
 │       ├── java/com/matrusneh/health/
-│       │   ├── MainActivity.kt              # Single activity, hosts NavHost
-│       │   ├── MatruSnehApplication.kt      # Custom Application class, wires DB + ViewModel factory
+│       │   ├── MainActivity.kt                 # Single activity; hosts the NavHost
+│       │   ├── MatruSnehApplication.kt         # Custom Application class; wires DB and ViewModel factory
 │       │   ├── data/
-│       │   │   ├── Database.kt              # Room DB: Entities (User, KickEvent, NutritionLog, CheckupEvent), DAOs, HealthRepository
-│       │   │   └── SessionManager.kt        # SharedPreferences wrapper for logged-in user session
+│       │   │   ├── Database.kt                 # Room DB: Entities, DAOs, and HealthRepository
+│       │   │   └── SessionManager.kt           # SharedPreferences wrapper for session management
 │       │   ├── ui/
 │       │   │   ├── navigation/
-│       │   │   │   └── NavGraph.kt          # Centralized Compose Navigation graph
+│       │   │   │   └── NavGraph.kt             # Centralised Compose Navigation graph
 │       │   │   ├── screens/
-│       │   │   │   ├── AuthScreens.kt       # Login + Register screens
-│       │   │   │   ├── ProfileScreens.kt    # Edit Profile screen
-│       │   │   │   ├── Screens.kt           # Home, KickCounter, BabyGrowth, Nutrition, Checkups, DangerSigns, Reports
+│       │   │   │   ├── AuthScreens.kt          # Login and Register screens
+│       │   │   │   ├── ProfileScreens.kt       # Edit Profile screen
+│       │   │   │   ├── Screens.kt              # Home, KickCounter, BabyGrowth, Nutrition, Checkups, DangerSigns, Reports
 │       │   │   │   └── ContractionTimerScreen.kt
 │       │   │   └── theme/
-│       │   │       └── Theme.kt             # Material 3 colour scheme, typography, dark/light theme
+│       │   │       └── Theme.kt                # Material 3 colour scheme, typography, and dark/light theme
 │       │   ├── viewmodel/
-│       │   │   └── HealthViewModel.kt       # Single ViewModel; exposes StateFlow for all UI state
+│       │   │   └── HealthViewModel.kt          # Single ViewModel exposing StateFlow for all UI state
 │       │   └── worker/
-│       │       └── ReminderWorker.kt        # WorkManager Worker for local check-up notifications
+│       │       └── ReminderWorker.kt           # WorkManager Worker for local check-up notifications
 │       ├── AndroidManifest.xml
 │       └── res/
 │           ├── drawable/ic_launcher_heart.xml
-│           └── values/ (colors, strings, themes)
-├── assets/                                  # App screenshots (app1–app8.jpg)
+│           └── values/  (colors, strings, themes)
+├── assets/                                     # App screenshots (app1 – app8.jpg)
 ├── build.gradle.kts
 ├── settings.gradle.kts
 └── gradle.properties
@@ -206,31 +212,33 @@ MatruSnehHealth_code/
 
 ---
 
-## Setup & Running
+## Setup and Running
 
 ### Prerequisites
+
 - Android Studio **Hedgehog (2023.1.1)** or later
 - JDK 17
-- A **Google Pixel 7** device or the **Pixel 7 API 36.1** emulator (recommended for exact parity with tested screenshots)
+- A Google Pixel 7 physical device or a **Pixel 7 API 36.1** AVD (recommended for exact parity with the verified screenshots)
 
 ### Steps
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/<your-username>/MatruSnehHealth.git
+git clone https://github.com/Minmin-r/Matru-Sneh-Healthcare.git
 
-# 2. Open Android Studio → File → Open → select the cloned folder
+# 2. Open Android Studio
+#    File > Open > select the cloned folder
 
-# 3. Wait for Gradle sync to complete
-#    (downloads Compose BOM, Room, WorkManager, Navigation dependencies)
+# 3. Allow Gradle sync to complete
+#    This downloads the Compose BOM, Room, WorkManager, and Navigation dependencies
 
-# 4. Connect your Pixel 7 via USB (enable USB Debugging)
-#    OR create a Pixel 7 emulator with API 36.1 in AVD Manager
+# 4. Connect a Pixel 7 via USB with USB Debugging enabled
+#    OR create a Pixel 7 emulator using API 36.1 in the AVD Manager
 
-# 5. Hit the green ▶ Run button
+# 5. Press the Run button in Android Studio
 ```
 
-> **Note:** No API keys, secrets, or network configuration needed. The app is entirely offline.
+No API keys, environment variables, or network configuration are required. The application is entirely self-contained and offline.
 
 ---
 
@@ -238,13 +246,13 @@ git clone https://github.com/<your-username>/MatruSnehHealth.git
 
 | Principle | Implementation |
 |---|---|
-| **Offline First** | All data lives in Room (SQLite). Zero network calls. Works without a SIM card. |
-| **Bilingual UX** | Every screen title, label, and button has an English primary + ಕನ್ನಡ secondary label. |
-| **Large Touch Targets** | All interactive buttons are oversized (e.g., Kick Counter is a full-width circle) to accommodate users unfamiliar with touchscreens. |
-| **High-Contrast Emergency UI** | The Danger Signs screen uses a bold red banner to ensure visibility even in bright sunlight or for users with low vision. |
-| **Privacy by Design** | Only a username + PIN is required. No email, no phone number, no cloud sync — data never leaves the device. |
-| **Reboot-safe Reminders** | `ReminderWorker` uses `WorkManager` with `BOOT_COMPLETED` handling, ensuring check-up alarms survive device restarts. |
+| Offline First | All data is stored in Room (SQLite). There are no network calls. The app is fully functional without a SIM card or Wi-Fi connection. |
+| Bilingual Interface | Every screen title, field label, and interactive element carries both an English primary label and a Kannada secondary label. |
+| Accessible Touch Targets | All interactive elements are intentionally oversized to accommodate users who are unfamiliar with touchscreen devices. |
+| High-Contrast Emergency UI | The Danger Signs screen uses a bold red banner to ensure legibility in bright outdoor light and for users with reduced vision. |
+| Privacy by Design | Only a username and PIN are required for registration. No cloud sync occurs and no personal data leaves the device. |
+| Reboot-Safe Reminders | Check-up reminders are scheduled via WorkManager with `BOOT_COMPLETED` handling, ensuring they survive device restarts. |
 
 ---
 
-<p align="center">Made with ❤️ for rural mothers of Karnataka</p>
+*Built for rural mothers of Karnataka.*
